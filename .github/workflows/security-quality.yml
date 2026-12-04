@@ -62,3 +62,18 @@ jobs:
           path: ${{ runner.temp }}/trivy-sanitized.json
           retention-days: 7
           if-no-files-found: warn
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type-check (tsc, rapport non-bloquant)
+        run: npx tsc --noEmit || true
+
